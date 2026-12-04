@@ -7,22 +7,22 @@
 -- #include <sqlite3.h> --idk if we need this??
 
 
---TODO: ADD FK details and figure out how we want to implemement auto increment for integer primary keys
+--TODO:
 
 /* ****************************USER**************************** */
 
 CREATE TABLE "UserAuthentication" (
-    "UserPhoneNumber" Text NOT NULL,
-    "UserEmail" Text NOT NULL,
+    "UserPhoneNumber" TEXT NOT NULL,
+    "UserEmail" TEXT NOT NULL,
     PRIMARY KEY ("UserPhoneNumber"),
     UNIQUE ("UserPhoneNumber", "UserEmail")
 );
 
 CREATE TABLE "UserNames" (
     "UserID" INTEGER NOT NULL,
-    "UserName" Text NOT NULL,
-    "UserFirstName" Text NOT NULL,
-    "UserLastName" Text,
+    "UserName" TEXT NOT NULL,
+    "UserFirstName" TEXT NOT NULL,
+    "UserLastName" TEXT,
     PRIMARY KEY ("UserID"),
     UNIQUE ("UserID", "UserName")
 
@@ -30,8 +30,8 @@ CREATE TABLE "UserNames" (
 
 CREATE TABLE "UserCredentials" (
     "UserID" INTEGER NOT NULL,
-    "UserPhoneNumber" Text NOT NULL,
-    "UserPassword" Text NOT NULL,
+    "UserPhoneNumber" TEXT NOT NULL,
+    "UserPassword" TEXT NOT NULL,
     PRIMARY KEY ("UserID", "UserPhoneNumber"),
     UNIQUE ("UserID", "UserPhoneNumber")
 );
@@ -57,8 +57,8 @@ CREATE TABLE "Groups" (
  --"RentTotal" --> This is a groups total rent, may need to rename for clarity 
 CREATE TABLE "RentDetails" (
     "RentID" INTEGER NOT NULL,
-    "RendDueDate" TEXT NOT NULL DEFAULT CURRENT_DATE,   
-    "RentTotal" FLOAT NOT NULL DEFAULT 0.00,
+    "RentDueDate" TEXT NOT NULL DEFAULT CURRENT_DATE,
+    "RentTotal" Real NOT NULL DEFAULT 0.00,
     PRIMARY KEY ("RentID"),
     UNIQUE ("RentID")
 );
