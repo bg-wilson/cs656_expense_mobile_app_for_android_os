@@ -1,5 +1,7 @@
 # Data Types/Storage Classes
 
+[SQLite in Flutter](https://docs.flutter.dev/cookbook/persistence/key-value)
+
 SQLite DataTypes: https://www.sqlite.org/datatype3.html
 
 PRIMARY TYPES
