@@ -1,6 +1,8 @@
 # Data Types/Storage Classes
 
 [SQLite in Flutter](https://docs.flutter.dev/cookbook/persistence/key-value)
+[async](https://api.flutter.dev/flutter/dart-async/)
+[Create a database in flutter video](https://www.youtube.com/watch?v=-_7hsbLgi2E)
 
 SQLite DataTypes: https://www.sqlite.org/datatype3.html
 

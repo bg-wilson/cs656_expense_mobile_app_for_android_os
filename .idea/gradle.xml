@@ -20,6 +20,9 @@
         <option name="gradleJvm" value="#GRADLE_LOCAL_JAVA_HOME" />
         <option name="modules">
           <set>
+            <option value="$PROJECT_DIR$/../AppData/Local/Pub/Cache/hosted/pub.dev/jni-1.2.1/android" />
+            <option value="$PROJECT_DIR$/../AppData/Local/Pub/Cache/hosted/pub.dev/shared_preferences_android-2.5.5/android" />
+            <option value="$PROJECT_DIR$/../AppData/Local/Pub/Cache/hosted/pub.dev/sqflite_android-2.4.6/android" />
             <option value="$PROJECT_DIR$/flutter_expense_app/android" />
             <option value="$PROJECT_DIR$/flutter_expense_app/android/app" />
             <option value="$PROJECT_DIR$/../../../flutter_windows_3.47.5-stable/flutter/packages/flutter_tools/gradle" />

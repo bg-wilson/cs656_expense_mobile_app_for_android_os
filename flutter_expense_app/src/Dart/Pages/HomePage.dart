@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'UserPage.dart';
+import 'GroupPage.dart';
 
 
 //this file is for the home page ui framework
 
+//essentially, we need to pass all primary keys and foreign keys from the parent page into the Navigator.
+//otherwise we will have to look them up for each page instance.
 class HomePage extends StatefulWidget {
-  const HomePage({super.key, required this.title});
+  const HomePage({super.key, required this.title, required this.userID});
   final String title;
+  final String? userID;
 
   @override
   State<HomePage> createState() => HomePageState();
@@ -14,7 +18,14 @@ class HomePage extends StatefulWidget {
 
 class HomePageState extends State<HomePage> {
   //vars and helper functions here:
+  String? userID;
 
+  //we gotta do this to keep passing userID. It's essentially a fancy setter where we grab the value from the widget constructor
+  @override
+  void initState(){
+    super.initState();
+    userID = widget.userID;
+  }
 
   //widget implementation here:
 
@@ -29,7 +40,6 @@ class HomePageState extends State<HomePage> {
         // shape: BeveledRectangleBorder(borderRadius: .all(Radius.circular(0.2)),
       ),
 
-//expanded is how flutter delineates between children in the list instead of anooooothhher comma lol
 
     //I have tried everything to get these @#$)#$*%U's to align properly and I really don't know what I am supposed to do rn.
       //I mean, I guess I could try looking up a tutorial, but I am probably just to tired to comprehend any more API documentation.
@@ -67,7 +77,7 @@ class HomePageState extends State<HomePage> {
                                               Navigator.push(
                                                 context,
                                                 MaterialPageRoute<void>(
-                                                  builder: (context) => const UserPage(title: 'User Page'))
+                                                  builder: (context) => UserPage(title: 'User Page', userId: userID,))
                                               );
                                             },
                                             style: ButtonStyle(
@@ -121,7 +131,7 @@ class HomePageState extends State<HomePage> {
                                         Navigator.push(
                                             context,
                                             MaterialPageRoute<void>(
-                                                builder: (context) => const UserPage(title: 'User Page'))
+                                                builder: (context) => const GroupPage(title: 'Group Page'))
                                         );
                                       },
                                       style: ButtonStyle(
@@ -150,44 +160,5 @@ class HomePageState extends State<HomePage> {
           ),
     );
   }
-
 } //HomePageState class END
-
-
-
-
-
-
-
-
-//   @override
-//   Widget build(BuildContext context){
-//     return Scaffold(
-//         appBar: AppBar(
-//             actions: <Widget>[
-//               ElevatedButton(
-//                 onPressed: DoNothingAction.new,
-//                 style: ButtonStyle(
-//                   alignment: Alignment.centerLeft,
-//                   backgroundColor: WidgetStateProperty.resolveWith<Color?>(
-//                         (Set<WidgetState> states){
-//                           if (states.contains(WidgetState.pressed)) {
-//                             return Theme
-//                             .of(context)
-//                             .colorScheme
-//                             .primary
-//                             .withValues(alpha: 0.2);
-//                           }
-//                           return null; },),
-//                 ),
-//                 child: const Text ('User'),),
-//               body: Center(
-//
-//
-//               ),
-//             ]
-//           ),
-//         );
-//   }
-// }
 
