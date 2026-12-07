@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'HomePage.dart';
+import 'pages/Login.dart';
 
 //This file is for building the initial state of the app.
 //i.e. HomePage
@@ -18,7 +18,7 @@ class ExpenseApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.teal),
       ),
-      home: const HomePage(title: 'Home Page'),
+      home: const LoginPage(title: 'Log in',),
     );
   }
 }
